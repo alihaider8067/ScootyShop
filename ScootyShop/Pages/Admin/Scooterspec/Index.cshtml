@@ -1,0 +1,345 @@
+
+@page
+@model ScootyShop.Pages.Admin.Specs.IndexModel
+
+@{
+    ViewData["Title"] = "Scooter Specs";
+    var isEdit = Model.Spec.Id != Guid.Empty;
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Scooter Specifications</h2>
+
+        <a asp-page="/Admin/Index"
+           class="btn btn-outline-secondary btn-sm">
+            Home
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success">
+            @Model.SuccessMessage
+        </div>
+    }
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    @* Select Scooter *@
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form method="get" asp-page="/Admin/Specs/Index">
+
+                <label class="form-label fw-bold">Select Scooter</label>
+
+                <select asp-for="ScooterId"
+                        asp-items="Model.Scooters"
+                        class="form-select"
+                        onchange="this.form.submit()">
+                    <option value="">-- Select Scooter --</option>
+                </select>
+
+            </form>
+
+        </div>
+    </div>
+
+    @if (Model.ScooterId.HasValue)
+    {
+        @* Add / Update Spec *@
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+                <strong>@(isEdit ? "Update Scooter Spec" : "Add New Scooter Spec")</strong>
+            </div>
+
+            <div class="card-body">
+
+                <form method="post" asp-page="/Admin/Scooterspec/Index">
+
+                    <input type="hidden" asp-for="ScooterId" />
+                    <input type="hidden" asp-for="Spec.Id" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <div class="row g-3">
+
+                        @* Battery Type *@
+
+                        <div class="col-md-4">
+
+                            <label asp-for="Spec.BatteryType"
+                                   class="form-label">
+                                Battery Type
+                            </label>
+
+                            <select asp-for="Spec.BatteryType"
+                                    asp-items="Model.BatteryTypes"
+                                    class="form-select">
+                                <option value="">-- Select Battery --</option>
+                            </select>
+
+                            <span asp-validation-for="Spec.BatteryType"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        @* Price *@
+
+                        <div class="col-md-4">
+
+                            <label asp-for="Spec.Price"
+                                   class="form-label">
+                                Price (PKR)
+                            </label>
+
+                            <input asp-for="Spec.Price"
+                                   type="number"
+                                   min="1"
+                                   step="0.01"
+                                   class="form-control"
+                                   placeholder="180000" />
+
+                            <span asp-validation-for="Spec.Price"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        @* Top Speed *@
+
+                        <div class="col-md-4">
+
+                            <label asp-for="Spec.TopSpeedKmh"
+                                   class="form-label">
+                                Top Speed (km/h)
+                            </label>
+
+                            <input asp-for="Spec.TopSpeedKmh"
+                                   type="number"
+                                   min="1"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Spec.TopSpeedKmh"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        @* Range *@
+
+                        <div class="col-md-4">
+
+                            <label asp-for="Spec.RangeKm"
+                                   class="form-label">
+                                Range (km)
+                            </label>
+
+                            <input asp-for="Spec.RangeKm"
+                                   type="number"
+                                   min="1"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Spec.RangeKm"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        @* Power *@
+
+                        <div class="col-md-4">
+
+                            <label asp-for="Spec.PowerWatts"
+                                   class="form-label">
+                                Power (Watts)
+                            </label>
+
+                            <input asp-for="Spec.PowerWatts"
+                                   type="number"
+                                   min="1"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Spec.PowerWatts"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        @* Modes *@
+
+                        <div class="col-md-4">
+
+                            <label asp-for="Spec.Modes"
+                                   class="form-label">
+                                Riding Modes
+                            </label>
+
+                            <input asp-for="Spec.Modes"
+                                   class="form-control"
+                                   placeholder="Eco, City, Sport" />
+
+                            <span asp-validation-for="Spec.Modes"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+
+                        @if (isEdit)
+                        {
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Update Spec
+                            </button>
+
+                            <a asp-page="/Admin/Scooterspec/Index"
+                               asp-route-scooterId="@Model.ScooterId"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+                        }
+                        else
+                        {
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Add Spec
+                            </button>
+                        }
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        @* Specs Table *@
+
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+                <strong>
+                    @Model.SelectedScooterName - Specifications
+                </strong>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Battery Type</th>
+                                <th>Price</th>
+                                <th>Top Speed</th>
+                                <th>Range</th>
+                                <th>Power</th>
+                                <th>Modes</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var r in Model.Rows)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @r.BatteryType
+                                    </td>
+
+                                    <td>
+                                        Rs. @r.Price.ToString("N0")
+                                    </td>
+
+                                    <td>
+                                        @r.TopSpeedKmh km/h
+                                    </td>
+
+                                    <td>
+                                        @r.RangeKm km
+                                    </td>
+
+                                    <td>
+                                        @r.PowerWatts W
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(r.Modes)
+                                            ? "-"
+                                            : r.Modes)
+                                    </td>
+
+                                    <td class="text-end">
+
+                                        @* Edit *@
+
+                                        <a asp-page="/Admin/Scooterspec/Index"
+                                           asp-page-handler="Edit"
+                                           asp-route-id="@r.Id"
+                                           asp-route-scooterId="@Model.ScooterId"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Edit
+                                        </a>
+
+                                        @* Delete *@
+
+                                        <form method="post"
+                                              asp-page="/Admin/Scooterspec/Index"
+                                              asp-page-handler="Delete"
+                                              asp-route-id="@r.Id"
+                                              asp-route-scooterId="@Model.ScooterId"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Are you sure you want to delete this spec?');">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                            @if (!Model.Rows.Any())
+                            {
+                                <tr>
+                                    <td colspan="7"
+                                        class="text-center text-muted">
+                                        No specifications found for this scooter.
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

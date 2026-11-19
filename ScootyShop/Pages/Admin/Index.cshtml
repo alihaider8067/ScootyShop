@@ -1,0 +1,49 @@
+@page
+@model ScootyShop.Pages.Admin.IndexModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2 class="mb-1">Admin Dashboard</h2>
+<p class="text-muted mb-4">Select a scooter to view its details</p>
+
+<div class="row g-4 mt-3">
+
+    @foreach (var scooter in Model.Scooters)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="p-3">
+                    <img src="@scooter.ImageUrl"
+                         alt="@scooter.Name"
+                         class="w-100"
+                         style="height: 320px; object-fit: contain;" />
+                </div>
+
+                <div class="card-body pt-0">
+
+                    <h5 class="mb-4">@scooter.Name</h5>
+
+                    <hr />
+
+                    <a asp-page="/Admin/Detail"
+                       asp-route-scooterId="@scooter.Id"
+                       class="d-flex justify-content-between align-items-center text-decoration-none text-dark">
+
+                        <span>Check details</span>
+
+                        <span class="border rounded-circle d-flex justify-content-center align-items-center"
+                              style="width: 40px; height: 40px;">
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>

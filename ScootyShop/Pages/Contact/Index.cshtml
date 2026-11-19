@@ -1,0 +1,189 @@
+﻿@page
+@model ScootyShop.Pages.Contact.IndexModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="position-relative">
+
+    <img src="~/images/contact1.jpg"
+         class="img-fluid w-100 d-block"
+         alt="Evee" />
+
+    <a asp-page="/Contact/Index"
+       class="btn btn-success px-4 py-3 fw-semibold text-uppercase text-white contact-btn">
+        Contact Evee
+        <i class="bi bi-arrow-right ms-2"></i>
+    </a>
+
+</section>
+
+
+
+<section class="container-fluid py-5 bg-light">
+    <div class="container">
+
+        <div class="row text-center g-4">
+
+            <div class="col-md-4 contact-item">
+                <h6 class="fw-bold text-uppercase mb-3">
+                    Call Us
+                </h6>
+
+                <h2 class="fw-bold mb-0">
+                    +92 325
+                </h2>
+
+                <h2 class="fw-bold">
+                    2292290
+                </h2>
+            </div>
+
+            <div class="col-md-4 contact-item">
+                <h6 class="fw-bold mb-3">
+                    Helpline
+                </h6>
+
+                <h2 class="fw-bold mb-0">
+                    +92 42
+                </h2>
+
+                <h2 class="fw-bold">
+                    32300720
+                </h2>
+            </div>
+
+            <div class="col-md-4 contact-item">
+                <h6 class="fw-bold text-uppercase mb-3">
+                    For Sales
+                </h6>
+
+                <h2 class="fw-bold mb-4">
+                    sales@evee.pk
+                </h2>
+
+                <div class="d-flex justify-content-center gap-4">
+
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-facebook fs-3"></i>
+                    </a>
+
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-instagram fs-3"></i>
+                    </a>
+
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-tiktok fs-3"></i>
+                    </a>
+
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-linkedin fs-3"></i>
+                    </a>
+
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-youtube fs-3"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="container-fluid py-5 bg-light overflow-hidden">
+
+    <div class="container">
+
+        <div class="row g-4 align-items-center">
+
+            <!-- Left Side -->
+            <div class="col-lg-6 slide-down-left">
+
+                <div class="bg-white p-5 h-100">
+
+                    <img src="/images/gift.gif"
+                         class="img-fluid d-block mx-auto"
+                         alt="Scooter" />
+
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+            <div class="col-lg-6 slide-down-right">
+
+                <div class="bg-white p-5 h-100">
+
+                    <h1 class="fw-bold mb-5 text-uppercase">
+                        Have A Question?
+                        <br />
+                        Write To Us!
+                    </h1>
+
+<form method="post">
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <label class="form-label fw-semibold"> Name</label>
+
+            <input asp-for="c.Name"
+                   class="form-control border-0 border-bottom rounded-0 bg-transparent" />
+        </div>
+
+       
+
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-semibold">Phone Number</label>
+
+        <input asp-for="c.PhoneNum"
+               class="form-control border-0 border-bottom rounded-0 bg-transparent" />
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-semibold">Email</label>
+
+        <input asp-for="c.Email" r
+               class="form-control border-0 border-bottom rounded-0 bg-transparent" />
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-semibold">Address</label>
+
+        <input asp-for="c.Address"
+               class="form-control border-0 border-bottom rounded-0 bg-transparent" />
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-semibold">City</label>
+
+        <input asp-for="c.City"
+               class="form-control border-0 border-bottom rounded-0 bg-transparent" />
+    </div>
+    @if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert @(Model.Success ? "alert-success" : "alert-danger")">
+        @Model.Message
+    </div>
+}
+    <button type="submit"
+            class="btn btn-success px-5 py-2 mt-3">
+        Submit
+    </button>
+
+</form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,79 @@
+@page
+@model ScootyShop.Pages.Admin.Auth.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+        <div class="card shadow-sm border-0 w-100" style="max-width: 420px;">
+            <div class="card-body p-4 p-md-5">
+
+                <h3 class="text-center fw-semibold mb-1">Login</h3>
+                <p class="text-center text-muted mb-4">Apne account me sign in karein</p>
+
+                 <form method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label">Email</label>
+                        <input asp-for="Input.Email" class="form-control form-control-lg"
+                               placeholder="name@example.com" autocomplete="username" autofocus />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.Password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input asp-for="Input.Password" id="passwordInput"
+                                   class="form-control form-control-lg"
+                                   placeholder="Password" autocomplete="current-password" />
+                            <button type="button" class="btn btn-outline-secondary" id="togglePassword"
+                                    aria-label="Show or hide password">Show</button>
+                        </div>
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-lg text-white login-btn">Login</button>
+                    </div>
+                    
+                </form>
+                  <div class="d-grid mt-3">
+                   <a asp-page="/Admin/Auth/Register"
+                    class="btn btn-lg text-white login-btn">
+                      Register
+                       </a>
+                       </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-btn {
+        background-color: #4caf50;
+        border-color: #4caf50;
+    }
+    .login-btn:hover {
+        background-color: #43a047;
+        border-color: #43a047;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        (function () {
+            var input = document.getElementById('passwordInput');
+            var btn = document.getElementById('togglePassword');
+            btn.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.textContent = show ? 'Hide' : 'Show';
+            });
+        })();
+    </script>
+}

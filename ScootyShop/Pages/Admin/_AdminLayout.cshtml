@@ -1,0 +1,88 @@
+@* Place at: Pages/Shared/_AdminLayout.cshtml *@
+@{
+    Layout = "_Layout";
+
+    var current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+     var isAuthPage = current.Contains("/Admin/Auth/",
+        StringComparison.OrdinalIgnoreCase);
+
+    
+    var items = new[]
+    {
+        (Title: "Dashboard",    Sub: "Overview",                     Page: "/Admin/Index"                     ),
+        (Title: "Scooters",     Sub: "Add, edit, delete scooters",   Page: "/Admin/CreateScooter/Index" ),
+        (Title: "Specs & Prices", Sub: "Battery, price, speed, range", Page: "/Admin/Scooterspec/Index"             )
+    };
+}
+
+<style>
+    .admin-nav-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid var(--bs-border-color, #dee2e6);
+        border-radius: .5rem;
+        padding: .75rem 1rem;
+        margin-bottom: .6rem;
+        background: var(--bs-body-bg, #fff);
+        transition: box-shadow .15s, border-color .15s, background .15s;
+    }
+    .admin-nav-card:hover {
+        box-shadow: 0 .25rem .75rem rgba(0,0,0,.08);
+        border-color: var(--bs-primary, #0d6efd);
+        color: inherit;
+    }
+    .admin-nav-card.active {
+        border-color: var(--bs-primary, #0d6efd);
+        background: rgba(13,110,253,.08);
+    }
+    .admin-nav-card .icon { font-size: 1.4rem; margin-right: .75rem; }
+    .admin-sidebar { position: sticky; top: 1rem; }
+</style>
+
+
+@if (isAuthPage)
+{
+    @RenderBody()
+}
+else
+{
+    <div class="row g-4">
+        <aside class="col-md-3">
+            <div class="admin-sidebar">
+
+                <div class="text-uppercase text-muted small fw-semibold mb-2">
+                    Admin Panel
+                </div>
+
+                @foreach (var item in items)
+                {
+                    var isActive = string.Equals(
+                        current, item.Page,
+                        StringComparison.OrdinalIgnoreCase);
+
+                    <a asp-page="@item.Page"
+                       class="admin-nav-card @(isActive ? "active" : "")">
+
+                        <div class="fw-semibold">@item.Title</div>
+                        <div class="small text-muted">@item.Sub</div>
+
+                    </a>
+                }
+
+                <hr />
+
+             
+
+            </div>
+        </aside>
+
+        <main class="col-md-9">
+            @RenderBody()
+        </main>
+    </div>
+}
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

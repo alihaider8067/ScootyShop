@@ -1,0 +1,103 @@
+
+.mega-dropdown {
+    position: static; 
+}
+
+    .mega-dropdown > .mega-menu {
+        --bs-dropdown-bg: #fff;
+        --bs-dropdown-color: #000;
+        background-color: #ffff;
+        left: 0;
+        right: 0;
+        width: 100%;
+        margin: 0;
+        top: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+.mega-title {
+    color: #14163a;
+    letter-spacing: .02em;
+}
+
+/* ---------- Model card ---------- */
+.mega-item {
+    color: #000;
+}
+
+
+
+.mega-img {
+    aspect-ratio: 1 / .85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .25rem;
+    overflow: hidden;
+}
+
+    .mega-img img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: transform .25s ease;
+    }
+
+.mega-name {
+    margin-top: .5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e6e6e6;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #000;
+    transition: color .2s ease;
+}
+
+.mega-item:hover .mega-img img {
+    transform: scale(1.06);
+}
+
+.mega-item:hover .mega-name {
+    color: #000;
+}
+
+/* ---------- Hover par open (sirf desktop, mouse wale devices) ---------- */
+@media (min-width: 992px) {
+    .mega-dropdown:hover > .mega-menu {
+        display: block;
+    }
+
+    /* Models link green ho jaye, jaise screenshot me */
+    .mega-dropdown:hover > .nav-link,
+    .mega-dropdown > .nav-link.show {
+        background: #4caf50;
+        color: #fff;
+    }
+
+    /* Link aur panel ke beech mouse guzarte waqt menu band na ho */
+    .mega-dropdown > .mega-menu::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -14px;
+        height: 14px;
+    }
+
+    /* Link navbar ki poori height le, taake neeche gap na bane */
+    .mega-dropdown > .nav-link {
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* ---------- Mobile / tablet: normal click wala dropdown ---------- */
+@media (max-width: 991.98px) {
+    .mega-dropdown > .mega-menu {
+        position: static;
+        box-shadow: none !important;
+        max-height: none;
+    }
+}

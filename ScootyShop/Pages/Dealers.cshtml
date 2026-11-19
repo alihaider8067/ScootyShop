@@ -1,0 +1,146 @@
+﻿@page
+@model ScootyShop.Pages.DealersModel
+
+@{
+    ViewData["Title"] = "Dealers";
+}
+
+<section class="bg-white py-5">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-medium" style="color:#14163a;">Service Centers</h1>
+            <p class="text-success fw-semibold mb-0">Customer Support Helpline: 042-32300720</p>
+            <p class="text-success fw-semibold">Operating Hours: Monday to Saturday | 9:00 AM - 8:00 PM</p>
+        </div>
+
+        <!-- Map -->
+        <div id="map" class="w-100 mb-4" style="height: 400px; z-index: 0;"></div>
+
+        <!-- Filters -->
+        <div class="bg-light rounded-3 p-3 p-md-4 mb-4">
+            <label class="text-secondary mb-2">Service Center Locations</label>
+            <input id="searchBox" type="text" class="form-control rounded-0 border-0 border-bottom border-success"
+                   placeholder="Search by name or city..." />
+
+            <div class="d-flex flex-wrap gap-3 mt-3">
+                <select id="citySelect" class="form-select w-auto bg-success text-white border-0 rounded-1 px-3 py-2">
+                    <option value="">City</option>
+                    @* @foreach (var city in Model.Cities)
+                    {
+                        <option value="@city">@city</option>
+                    } *@
+                </select>
+
+                <select id="showSelect" class="form-select w-auto bg-success text-white border-0 rounded-1 px-3 py-2">
+                    <option value="0">Show Locations</option>
+                    <option value="5">Show 5</option>
+                    <option value="10">Show 10</option>
+                    <option value="20">Show 20</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- List -->
+        @* <div id="centerList">
+            @foreach (var c in Model.Centers)
+            {
+                <div class="card border-0 shadow-sm mb-3 center-item" style="cursor:pointer;"
+                     data-name="@c.Name"
+                     data-city="@c.City"
+                     data-lat="@c.Latitude"
+                     data-lng="@c.Longitude">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="fw-bold mb-3" style="color:#14163a;">@c.Name</h5>
+                            <span class="badge bg-light text-dark fw-medium">@c.City</span>
+                        </div>
+                        <div class="text-secondary">Contact No. @c.Phone</div>
+                        <div class="text-secondary">
+                            Directions:
+                            <a class="text-dark" target="_blank" rel="noopener"
+                               href="https://www.google.com/maps/dir/?api=1&destination=@c.Latitude,@c.Longitude">
+                                Click here for directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div> *@
+
+        <p id="emptyMsg" class="text-center text-secondary d-none">Cannot Found any Service Center</p>
+
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+}
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([30.3753, 69.3451], 5);   // Pakistan
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        const items = [...document.querySelectorAll('.center-item')];
+        const search = document.getElementById('searchBox');
+        const citySel = document.getElementById('citySelect');
+        const showSel = document.getElementById('showSelect');
+        const emptyMsg = document.getElementById('emptyMsg');
+        const markers = new Map();
+
+        items.forEach(el => {
+            const popup = document.createElement('div');
+            const b = document.createElement('strong');
+            b.textContent = el.dataset.name;
+            popup.append(b, document.createElement('br'), el.dataset.city);
+
+            const marker = L.marker([+el.dataset.lat, +el.dataset.lng]).addTo(map).bindPopup(popup);
+            markers.set(el, marker);
+
+            el.addEventListener('click', e => {
+                if (e.target.closest('a')) return;      
+                map.flyTo(marker.getLatLng(), 14);
+                marker.openPopup();
+                document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        function applyFilter() {
+            const q = search.value.trim().toLowerCase();
+            const city = citySel.value;
+            const limit = +showSel.value;
+            let shown = 0;
+            const points = [];
+
+            items.forEach(el => {
+                const text = (el.dataset.name + ' ' + el.dataset.city).toLowerCase();
+                const match = (!city || el.dataset.city === city) && (!q || text.includes(q));
+                const visible = match && (limit === 0 || shown < limit);
+                const marker = markers.get(el);
+
+                el.classList.toggle('d-none', !visible);
+
+                if (visible) {
+                    shown++;
+                    if (!map.hasLayer(marker)) marker.addTo(map);
+                    points.push(marker.getLatLng());
+                } else if (map.hasLayer(marker)) {
+                    map.removeLayer(marker);
+                }
+            });
+
+            emptyMsg.classList.toggle('d-none', shown > 0);
+            if (points.length) map.fitBounds(points, { padding: [40, 40], maxZoom: 12 });
+        }
+
+        search.addEventListener('input', applyFilter);
+        citySel.addEventListener('change', applyFilter);
+        showSel.addEventListener('change', applyFilter);
+    </script>
+}

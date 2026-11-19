@@ -1,0 +1,57 @@
+@page
+@model ScootyShop.Pages.Admin.IndexModel
+
+@{
+    ViewData["Title"] = "shop";
+}
+<h2 class="mb-1 slide-center text-center">
+    Evee Scooters Lineup
+</h2>
+<section>
+    <img src="~/images/shop.webp" class="img-fluid w-100 d-block" alt="Evee" />
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <h2 class="display-10">
+                CHOOSE FROM @Model.Scooters.Count MODELS
+            </h2>
+
+           
+        </div>
+
+        <div class="row g-4">
+
+            @foreach (var m in Model.Scooters)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="card rounded-0 border-0 h-100 p-3">
+                      <img src="@m.ImageUrl"
+                       class="card-img-top"
+                      alt="@m.Name"
+                      style="height: 300px; object-fit: contain;" />
+                        <div class="card-body">
+                            <h5 class="card-title">@m.Name</h5>
+                        </div>
+
+                        <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                            <span>Check details</span>
+
+                            <a asp-page="/Detail"
+                               asp-route-scooterId="@m.Id"
+                               class="btn btn-outline-dark rounded-circle d-flex align-items-center justify-content-center p-0"
+                               style="width: 36px; height: 36px;">
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</section>

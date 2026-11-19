@@ -1,0 +1,129 @@
+@page
+@model ScootyShop.Pages.DetailModel
+@{
+    ViewData["Title"] = Model.Scooter?.Name ?? "Scooter";
+
+    var specs = Model.Specs
+        .OrderBy(s => s.Price)
+        .ToList();
+
+    var first = specs.FirstOrDefault();
+
+}
+
+@functions {
+
+    private static string TypeName(ScootyShop.Domain.Enums.BatteryType type)
+    {
+        if (!Enum.IsDefined(typeof(ScootyShop.Domain.Enums.BatteryType), type))
+            return "Standard";
+
+        var member = typeof(ScootyShop.Domain.Enums.BatteryType)
+            .GetMember(type.ToString())
+            .FirstOrDefault();
+
+        return member?
+                   .GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.DisplayAttribute), false)
+                   .OfType<System.ComponentModel.DataAnnotations.DisplayAttribute>()
+                   .FirstOrDefault()?
+                   .GetName()
+               ?? type.ToString();
+    }
+
+}
+
+<div class="container py-5">
+    <div class="row align-items-center g-5">
+
+    
+        <div class="col-lg-6">
+            <h1 class="fw-bold mb-3">@Model.Scooter!.Name</h1>
+            <hr />
+
+            @if (first == null)
+            {
+                <p class="text-muted">Cannot add any Scooter.</p>
+            }
+            else
+            {
+                <ul class="text-secondary fs-5 mb-4" id="specList">
+                    <li>Speed: <span id="specSpeed">@first.TopSpeedKmh</span> KM/hr</li>
+                    <li>Range: <span id="specRange">@first.RangeKm</span> KM</li>
+                    <li>Electric Motor Power: <span id="specPower">@first.PowerWatts</span> Watts</li>
+                    <li id="modesRow" @(string.IsNullOrWhiteSpace(first.Modes) ? "hidden" : "")>
+                        Modes: <span id="specModes">@first.Modes</span>
+                    </li>
+                </ul>
+
+               
+                <div class="mb-2 fw-semibold text-uppercase small text-muted">Battery</div>
+                <div class="d-flex flex-wrap gap-2 mb-4" id="variantList" role="group" aria-label="Battery options">
+                    @for (var idx = 0; idx < specs.Count; idx++)
+                    {
+                        var s = specs[idx];
+                        <button type="button"
+                                class="btn @(idx == 0 ? "btn-success" : "btn-outline-success") variant-btn px-4"
+                                data-speed="@s.TopSpeedKmh"
+                                data-range="@s.RangeKm"
+                                data-power="@s.PowerWatts"
+                                data-modes="@s.Modes"
+                                data-price="@s.Price.ToString("0")">
+                            @TypeName(s.BatteryType)
+                        </button>
+                    }
+                </div>
+
+                <h3 class="text-success fw-semibold mb-4">
+                    Rs. <span id="priceValue">@first.Price.ToString("0")</span>
+                </h3>
+            }
+
+            <a asp-page="/BookNow" asp-route-scooterId="@Model.Scooter.Id"
+               class="btn btn-success btn-lg px-4 text-uppercase">Book now &rarr;</a>
+        </div>
+
+
+        <div class="col-lg-6 text-center">
+            @if (!string.IsNullOrEmpty(Model.Scooter.ImageUrl))
+            {
+                <img src="@Model.Scooter.ImageUrl" alt="@Model.Scooter.Name" class="img-fluid" />
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var buttons = document.querySelectorAll('.variant-btn');
+            if (!buttons.length) return;
+
+            function setText(id, value) {
+                var el = document.getElementById(id);
+                if (el) el.textContent = value;
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                   
+                    buttons.forEach(function (b) {
+                        b.classList.remove('btn-success');
+                        b.classList.add('btn-outline-success');
+                    });
+                    btn.classList.remove('btn-outline-success');
+                    btn.classList.add('btn-success');
+
+                    
+                    setText('specSpeed', btn.dataset.speed);
+                    setText('specRange', btn.dataset.range);
+                    setText('specPower', btn.dataset.power);
+                    setText('specModes', btn.dataset.modes);
+                    setText('priceValue', btn.dataset.price);
+
+                    var modesRow = document.getElementById('modesRow');
+                    if (modesRow) modesRow.hidden = !btn.dataset.modes;
+                });
+            });
+        })();
+    </script>
+}

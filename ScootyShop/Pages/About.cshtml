@@ -1,0 +1,146 @@
+﻿@page
+
+@{
+    ViewData["Title"] = "About";
+}
+
+<!-- 1. About intro -->
+<section class="bg-white py-5">
+    <div class="container">
+        <h2 class="text-success text-uppercase fw-semibold text-center mb-4">About Evee</h2>
+
+        <div class="row align-items-center g-4">
+            <div class="col-12 col-md-5">
+                <img src="~/images/EVEE-Logo-Final-1.jpg" class="img-fluid w-100" alt="Evee" />
+            </div>
+            <div class="col-12 col-md-7">
+                <p class="fs-5 lh-lg mb-0">
+                    Founded by Mr. Farrukh Naseem Fusion Engineering Private Limited has a rich
+                    history in the automotive industry. Starting out as Shakeel Auto Traders in
+                    the 1980s, the company played a key role in the distribution of spare parts
+                    for Italian two-stroke rickshaws throughout Pakistan.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Company history -->
+<section class="bg-white pb-5">
+    <div class="container">
+        <h2 class="text-success text-uppercase fw-semibold text-center my-5">Company History</h2>
+
+        <div class="row g-5">
+            <div class="col-12 col-md-6">
+                <p class="lh-lg">
+                    In 2017, the company made the transition from a trade business to an auto
+                    manufacturing business, becoming Fusion Engineering Private Limited. Today,
+                    the company is a leading player in the Pakistani automotive industry,
+                    producing high-quality vehicles for both domestic and international markets.
+                </p>
+                <p class="lh-lg">
+                    Under the leadership of Mr. Farrukh Naseem as Group Chairman and Mr. Saad
+                    Farrukh and Mr. Haseeb Farrukh as Directors, Fusion Engineering Private
+                    Limited has established itself as a reliable and trusted partner for
+                    customers across Pakistan. The company's commitment to innovation, quality,
+                    and customer satisfaction has helped it to grow and thrive in a highly
+                    competitive industry.
+                </p>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <p class="lh-lg">
+                    In 2012, RS (Road Star) brand was launched as a leading provider of high
+                    quality and affordable tricycle spare parts for aftermarket for tricycle
+                    vehicles all over Pakistan. On high demand from our distributors, we added
+                    bearings to our portfolio in 2015, becoming the sole agent for Shandong Oukai
+                    Bearing Company, a leading bearing manufacturer in China with a global
+                    presence. 2017 marked our entry into the manufacturing business, and by 2020
+                    our unit was in production, providing a new source of income for many people
+                    with the introduction of Road Star (RS) 150Cc Tricycle Loaders. With its
+                    strong durability and competitive prices, our satisfied customers can now be
+                    found all over Pakistan.
+                </p>
+                <p class="lh-lg">
+                    We believe in continuous growth and problem-solving products, and are always
+                    willing to evolve, learn, and explore to provide the best products for our
+                    customers at the best possible prices. Now, we are preparing to launch our
+                    next product, which not only solves the consumer problem of high fuel prices,
+                    but also helps our country by providing a safe and environmentally friendly
+                    Two-Wheeler Electric Vehicle. We believe this product will revolutionize the
+                    market due to its efficiency and innovative design.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Video -->
+
+<section class="bg-white pb-5">
+    <div class="container">
+        <div class="position-relative" id="videoBox" style="cursor:pointer;">
+
+            <div class="ratio ratio-16x9">
+                <img src="https://img.youtube.com/vi/0bF8HHtBQLA/maxresdefault.jpg"
+                     class="object-fit-cover" alt="Latest event" />
+            </div>
+
+            <span id="playBtn"
+                  class="position-absolute top-50 start-50 translate-middle bg-danger text-white rounded-3 px-4 py-2 fs-4">
+                <i class="bi bi-play-fill"></i>
+            </span>
+
+        </div>
+    </div>
+</section>
+
+<!-- 4. Vision & Mission -->
+<section class="py-5" style="background:#f4f4f4;">
+    <div class="container" style="max-width: 1100px;">
+
+        <div class="row g-0">
+            <div class="col-12 col-lg-6">
+                <div class="bg-white p-4 p-lg-5 h-100">
+                    <h3 class="text-success text-uppercase fw-medium mb-4">Vision</h3>
+                    <p class="lh-lg mb-0">
+                        At EVEE, we believe that the future of transportation is electric, and our
+                        vision is to make stylish electric scooters accessible to everyone,
+                        revolutionizing the way people move around the city in Pakistan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-0">
+            <div class="col-12 col-lg-6 offset-lg-6">
+                <div class="bg-white p-4 p-lg-5 h-100">
+                    <h3 class="text-success text-uppercase fw-medium mb-4">Mission</h3>
+                    <p class="lh-lg mb-0">
+                        Our mission at evee is to provide an efficient, sustainable, and stylish
+                        alternative to conventional fuel-based two-wheelers, making urban commuting
+                        easy and fun. We are committed to designing and manufacturing high-quality
+                        electric scooters that are affordable, safe, and environmentally friendly.
+                        We aim to empower individuals and communities to reduce their carbon
+                        footprint, while enjoying a seamless and stylish commute. Our goal is to
+                        transform the way people move around the city, making electric scooters the
+                        preferred mode of transportation for the urban dwellers of today and tomorrow.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+@section Scripts {
+    <script>
+        document.getElementById("videoBox").addEventListener("click", function () {
+            this.innerHTML =
+                '<div class="ratio ratio-16x9">' +
+                '<iframe src="https://www.youtube.com/embed/0bF8HHtBQLA?autoplay=1" ' +
+                'allow="autoplay; encrypted-media" allowfullscreen></iframe>' +
+                '</div>';
+            this.style.cursor = "default";
+        });
+    </script>
+}
