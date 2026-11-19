@@ -5,5 +5,5 @@ namespace ScootyShop.Application.Features.ScooterSpecs.Commands.CreateScooterSpe
 
 public class CreateScooterSpecsCommand : IRequest<BaseCommandResponse>
 {
-    public CreateScooterSpecsDto? CreateScooterSpecsDto { get; set; }
+    public CreateScooterSpecsDto? Spec { get; set; }
 }

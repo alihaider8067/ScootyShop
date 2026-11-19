@@ -7,7 +7,7 @@ using ScootyShop.Application.Features.Scooters.Commands.DeleteScooterTable;
 using ScootyShop.Application.Features.Scooters.Commands.UpdateScooterTable;
 using ScootyShop.Application.Features.Scooters.Queries.GetScooterTableByList;
 using ScootyShop.Pages.Models;
-
+using ScootyShop.Application.Features.Scooters.Commands.CreateScooterTable;
 namespace ScootyShop.Pages.Admin.Scooter.CreateScooter;
 
 public class IndexModel : PageModel
@@ -26,7 +26,7 @@ public class IndexModel : PageModel
 
   
     [BindProperty]
-    public CreateScooterInputModel ScooterDto { get; set; } = new();
+    public CreateScooterDto ScooterDto { get; set; } = new();
 
 
     public List<ScooterRow> Rows { get; set; } = new();
@@ -52,7 +52,7 @@ public class IndexModel : PageModel
         if (scooter == null)
             return NotFound();
 
-        ScooterDto = new CreateScooterInputModel
+        ScooterDto = new CreateScooterDto
         {
             Id = scooter.Id,
             Name = scooter.Name,
@@ -157,7 +157,7 @@ public class IndexModel : PageModel
         }
 
         ModelState.AddModelError("", response.Message ?? "Delete failed.");
-        ScooterDto = new CreateScooterInputModel();
+        ScooterDto = new CreateScooterDto();
 
         await LoadAsync();
         return Page();

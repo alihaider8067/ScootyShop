@@ -3,8 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ScootyShop.Infrastructure.Identity.Database;
-
-
 namespace ScootyShop.Infrastructure.Identity;
 
 public static class IdentityServicesRegistration

@@ -1,6 +1,7 @@
 
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Razor.Internal;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using ScootyShop.Application.Features.Scooters.Queries.GetScooterTableByList;
 using ScootyShop.Application.Features.ScooterSpecs.Queries.GetScooterSpecsByList;

@@ -1,18 +1,18 @@
 
-using System.ComponentModel.DataAnnotations;
-using System.Reflection;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-
-using ScootyShop.Domain.Enums;
 using ScootyShop.Application.Features.Scooters.Queries.GetScooterTableByList;
 using ScootyShop.Application.Features.ScooterSpecs.Commands.CreateScooterSpecs;
 using ScootyShop.Application.Features.ScooterSpecs.Commands.DeleteScooterSpecs;
 using ScootyShop.Application.Features.ScooterSpecs.Commands.UpdateScooterSpecs;
 using ScootyShop.Application.Features.ScooterSpecs.Queries.GetScooterSpecsByList;
+using ScootyShop.Domain.Entities;
+using ScootyShop.Domain.Enums;
 using ScootyShop.Pages.Models;
+using System.ComponentModel.DataAnnotations;
+using System.Reflection;
 
 namespace ScootyShop.Pages.Admin.Specs;
 
@@ -30,7 +30,7 @@ public class IndexModel : PageModel
     public Guid? ScooterId { get; set; }
 
     [BindProperty]
-    public ScooterSpecFormModel Spec { get; set; } = new();
+    public CreateScooterSpecsDto Spec { get; set; } = new();
 
     
     public List<SelectListItem> Scooters { get; set; } = new();
@@ -68,9 +68,10 @@ public class IndexModel : PageModel
         if (spec == null)
             return NotFound();
 
-        Spec = new ScooterSpecFormModel
+        Spec = new CreateScooterSpecsDto
         {
             Id = spec.Id,
+            
             BatteryType = spec.BatteryType,
             Price = spec.Price,
             TopSpeedKmh = spec.TopSpeedKmh,
@@ -139,7 +140,7 @@ public class IndexModel : PageModel
             var response = await _mediator.Send(
                 new CreateScooterSpecsCommand
                 {
-                    CreateScooterSpecsDto = new CreateScooterSpecsDto
+                    Spec = new CreateScooterSpecsDto
                     {
                         ScooterId = ScooterId!.Value,
 
@@ -205,7 +206,7 @@ public class IndexModel : PageModel
             "",
             response.Message ?? "Delete failed.");
 
-        Spec = new ScooterSpecFormModel();
+        Spec = new CreateScooterSpecsDto();
 
         await LoadAsync();
 

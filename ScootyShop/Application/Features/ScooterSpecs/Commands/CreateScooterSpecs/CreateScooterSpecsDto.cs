@@ -5,7 +5,7 @@ namespace ScootyShop.Application.Features.ScooterSpecs.Commands.CreateScooterSpe
 public class CreateScooterSpecsDto
 {
    
-
+    public Guid Id { get; set; }
     public Guid ScooterId { get; set; }
     public BatteryType BatteryType { get; set; }
     public decimal Price { get; set; }

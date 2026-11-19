@@ -17,7 +17,7 @@ public class CreateScooterSpecsCommandHandler : IRequestHandler<CreateScooterSpe
     public async Task<BaseCommandResponse> Handle(CreateScooterSpecsCommand request, CancellationToken cancellationToken)
     {
         var response = new BaseCommandResponse();
-        var dto = request.CreateScooterSpecsDto;
+        var dto = request.Spec;
 
         if (dto == null)
         {
