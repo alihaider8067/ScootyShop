@@ -1,4 +1,4 @@
-﻿using SixLabors.ImageSharp;
+﻿using SkiaSharp;
 using System.ComponentModel.DataAnnotations;
 
 namespace ScootyShop.Application.Features.Contacts.Commands.CreateContact;

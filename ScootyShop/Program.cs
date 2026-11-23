@@ -15,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<
     ScootyShop.Persistence.DataBase.ApplicationDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
+        builder.Configuration.GetConnectionString("ScootyShopConnection")
     ));
 
 // 2. Identity Database
@@ -68,9 +68,18 @@ builder.Services.AddScoped<IContactRepository, ContactRepository>();
 var app = builder.Build();
 
 // 9. Seed Roles
+// 9. Seed Roles
 using (var scope = app.Services.CreateScope())
 {
-    await IdentitySeeder.SeedRolesAsync(scope.ServiceProvider);
+    try
+    {
+        await IdentitySeeder.SeedRolesAsync(scope.ServiceProvider);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine(ex.InnerException?.Message ?? ex.Message);
+        throw;
+    }
 }
 
 // 10. Middleware
